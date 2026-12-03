@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+class Movie {
+    private String movieTitle;
+    private String director;
+    private double rating;
+
+    public Movie() {
+        this.movieTitle = "";
+        this.director = "";
+        this.rating = 0.0;
+    }
+
+    public Movie(String movieTitle, String director, double rating) {
+        this.movieTitle = movieTitle;
+        this.director = director;
+        this.rating = rating;
+    }
+
+    public void updateRating(double newRating) {
+        this.rating = newRating;
+    }
+
+    public boolean isRecommended() {
+        return this.rating >= 7.5;
+    }
+
+    public String getMovieTitle() {
+        return movieTitle;
+    }
+
+    public String getDirector() {
+        return director;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter the number of movies: ");
+        int n = scanner.nextInt();
+        Movie[] movies = new Movie[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for movie " + (i + 1) + ":");
+            scanner.nextLine();
+            System.out.print("Title: ");
+            String title = scanner.nextLine();
+            System.out.print("Director: ");
+            String director = scanner.nextLine();
+            System.out.print("Rating (0 - 10): ");
+            double rating = scanner.nextDouble();
+
+            movies[i] = new Movie(title, director, rating);
+        }
+
+        if (n > 0) {
+            System.out.print("\nEnter new rating for the first movie: ");
+            double newRating = scanner.nextDouble();
+            movies[0].updateRating(newRating);
+        }
+
+        System.out.println("\n--- Movies Information ---");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Title: " + movies[i].getMovieTitle());
+            System.out.println("Director: " + movies[i].getDirector());
+            System.out.println("Rating: " + movies[i
