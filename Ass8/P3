@@ -1,0 +1,26 @@
+public class Main {
+    public static void main(String[] args) {
+        Lecturer lecturer = new Lecturer("L101", "Dr. Ahmed", 8000.0, "Computer Science", 3);
+        AdministrativeEmployee admin = new AdministrativeEmployee("A202", "Sara Ali", 6000.0, "HR", 40);
+
+        lecturer.displayInfo();
+        System.out.println("--------------------");
+        admin.displayInfo();
+        System.out.println("--------------------");
+
+        System.out.println("Lecturer Salary: " + lecturer.calculateSalary());
+        System.out.println("Administrative Employee Salary: " + admin.calculateSalary());
+        System.out.println("--------------------");
+
+        System.out.println("Lecturer Salary with Bonus: " + lecturer.calculateSalary(1500.0));
+        System.out.println("Administrative Employee Salary with Bonus: " + admin.calculateSalary(500.0));
+        System.out.println("--------------------");
+
+        System.out.println(lecturer);
+        System.out.println(admin);
+        System.out.println("--------------------");
+
+        Employee empRef = lecturer;
+        System.out.println("Polymorphic Salary via Employee reference: " + empRef.calculateSalary());
+    }
+}
